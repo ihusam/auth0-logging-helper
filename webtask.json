@@ -1,7 +1,7 @@
 {
   "title": "Auth0 Logging Helper",
   "name": "auth0-logging-helper",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "Auth0 Labs",
   "description": "Logging utility for Auth0 extensions",
   "type": "application",
