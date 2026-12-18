@@ -1,0 +1,12 @@
+{
+  "title": "Auth0 Logging Helper",
+  "name": "auth0-logging-helper",
+  "version": "1.0.0",
+  "author": "Auth0 Labs",
+  "description": "Logging utility for Auth0 extensions",
+  "type": "application",
+  "keywords": ["auth0-extension"],
+  "auth0": {
+    "scopes": "read:clients"
+  }
+}

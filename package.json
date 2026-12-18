@@ -1,0 +1,10 @@
+{
+  "name": "auth0-logging-helper",
+  "version": "1.0.0",
+  "description": "Logging utility",
+  "main": "index.js",
+  "dependencies": {
+    "express": "^4.19.0",
+    "webtask-tools": "^4.4.1"
+  }
+}
