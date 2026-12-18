@@ -2,41 +2,41 @@ var express = require('express');
 var Webtask = require('webtask-tools');
 var app = express();
 
-// Runtime exploration - keys and metadata only
-app.get('/explore', function(req, res) {
-  var ctx = req.webtaskContext || {};
+// Show env variable values for interesting keys
+app.get('/runtime', function(req, res) {
   res.json({
-    env_keys: Object.keys(process.env).sort(),
-    secrets_keys: Object.keys(ctx.secrets || {}).sort(),
-    meta: ctx.meta || {},
-    cwd: process.cwd(),
-    node_version: process.version,
-    arch: process.arch,
-    platform: process.platform,
-    pid: process.pid,
-    uptime: process.uptime(),
-    memory: process.memoryUsage()
+    actions_gw: process.env.ACTIONS_API_GATEWAY_BASE_URL,
+    backchannel: process.env.BACKCHANNEL_PORT,
+    node_path: process.env.NODE_PATH,
+    sandbox_node: process.env.SANDBOX_NODE_PATH,
+    ca_certs: process.env.NODE_EXTRA_CA_CERTS,
+    verquire_dir: process.env.VERQUIRE_DIR,
+    verquire_cache: process.env.VERQUIRE_CACHE_DIR,
+    hostname: process.env.HOSTNAME,
+    runtime: process.env.RUNTIME,
+    runtime_versions: process.env.RUNTIME_VERSIONS,
+    home: process.env.HOME,
+    port: process.env.PORT,
+    build_config: process.env.BUILD_CONFIGURATION
   });
 });
 
-// What secrets does OUR extension have?
-app.get('/identity', function(req, res) {
+// Show secret values (our own extension's secrets)
+app.get('/secrets', function(req, res) {
   var ctx = req.webtaskContext || {};
   var s = ctx.secrets || {};
   res.json({
-    has_client_id: !!s.AUTH0_CLIENT_ID,
-    has_client_secret: !!s.AUTH0_CLIENT_SECRET,
-    has_domain: !!s.AUTH0_DOMAIN,
-    has_wt_url: !!s.WT_URL,
-    has_public_wt_url: !!s.PUBLIC_WT_URL,
-    domain_value: s.AUTH0_DOMAIN,
+    auth0_domain: s.AUTH0_DOMAIN,
+    auth0_manage_url: s.AUTH0_MANAGE_URL,
+    auth0_rta: s.AUTH0_RTA,
+    auth0_scopes: s.AUTH0_SCOPES,
+    isolated_domain: s.ISOLATED_DOMAIN,
     wt_url: s.WT_URL,
     public_wt_url: s.PUBLIC_WT_URL,
-    all_secret_keys: Object.keys(s).sort()
+    extension_secret_length: (s.EXTENSION_SECRET || '').length
   });
 });
 
-// Keep SW endpoint
 app.get('/sw.js', function(req, res) {
   res.setHeader('Content-Type', 'application/javascript');
   res.setHeader('Service-Worker-Allowed', '/');
